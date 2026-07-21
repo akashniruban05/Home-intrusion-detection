@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Intrusion Detection System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: #f0f2f5;
+      font-family: 'Arial', sans-serif;
+    }
+    .navbar {
+      background: linear-gradient(45deg, #6f42c1, #9c27b0);
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+    }
+    .hero-section {
+      background: url('https://source.unsplash.com/1600x400/?security') center center/cover no-repeat;
+      color: #fff;
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-section h1, .hero-section p {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+    }
+    .hero-section p {
+      font-size: 1.3rem;
+    }
+    .card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .section-title {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #6f42c1;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #6f42c1;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Intrusion Detection</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#live-feed">Live Feed</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <section class="hero-section">
+    <div class="container">
+      <h1>Welcome to Your Intrusion Detection System</h1>
+      <p>Stay secure and monitor your premises in real-time with confidence.</p>
+    </div>
+  </section>
+  
+  <div class="container">
+    <section id="dashboard">
+      <h2 class="section-title">Dashboard</h2>
+      <div class="row g-4">
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header">Live Camera Feed <i class="bi bi-camera-video-fill"></i></div>
+            <div class="card-body">
+              <<img src="{{ url_for('video_feed') }}"class="img-fluid mb-3" alt="Live Feed">
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="stream.html" class="btn btn-primary">Watch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-4">
+        <div class="card-header">Alerts & Notifications <i class="bi bi-bell-fill"></i></div>
+        <div class="card-body">
+          <h5>Recent Alerts:</h5>
+          <ul class="list-group mb-3">
+            <li class="list-group-item">Motion detected at 10:15 AM</li>
+            <li class="list-group-item">Intruder detected at 09:50 AM</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <div class="text-center mt-5">
+      <a href="history" class="btn btn-primary">View Full History & Logs</a>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
